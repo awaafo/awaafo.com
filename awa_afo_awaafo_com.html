@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awa Afo — awaafo.com</title>
+  <meta name="description" content="Awa Afo — Building plain-language security tools &amp; rapid prototypes at the intersection of CIS, OSINT, and ethics." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: '#0B0F17',
+            surface: '#111827',
+            borderline: '#1F2937',
+            cyanaccent: '#22D3EE',
+            emeraldaccent: '#34D399',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle dot-grid background for the hero */
+    .tech-grid {
+      background-image: radial-gradient(#1F2937 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    /* Fade-in animation for tabs */
+    .tab-panel {
+      animation: fadeSlide 0.25s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Card visibility toggle */
+    .project-card.hidden-card {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-midnight text-slate-200 font-sans antialiased selection:bg-cyanaccent/20 selection:text-cyanaccent">
+
+  <!-- 1. Sticky Top Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-midnight/85 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-7 h-7 rounded-lg bg-surface border border-borderline text-cyanaccent font-mono text-xs font-semibold flex items-center justify-center group-hover:border-cyanaccent/60 transition-colors">aa</span>
+        <span class="font-mono font-semibold text-sm text-white tracking-tight">awaafo</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <a href="#work" class="hover:text-cyanaccent transition-colors">Work</a>
+        <a href="#building" class="hover:text-cyanaccent transition-colors">Building</a>
+        <a href="#resume" class="hover:text-cyanaccent transition-colors">Resume</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-surface border border-borderline text-white hover:border-cyanaccent/60 hover:text-cyanaccent transition-all">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-surface border border-transparent hover:border-borderline transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-borderline px-5 py-4 space-y-2 text-sm font-medium text-slate-300">
+      <a href="#work" class="block py-2 hover:text-cyanaccent">Work</a>
+      <a href="#building" class="block py-2 hover:text-cyanaccent">Building</a>
+      <a href="#resume" class="block py-2 hover:text-cyanaccent">Resume</a>
+      <a href="#contact" class="block py-2 px-4 mt-2 rounded-lg bg-cyanaccent/10 border border-cyanaccent/30 text-cyanaccent text-center">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero Section -->
+    <section class="relative border-b border-borderline overflow-hidden">
+      <div class="absolute inset-0 tech-grid opacity-55 pointer-events-none"></div>
+      <div class="absolute -top-24 left-1/4 w-96 h-96 bg-cyanaccent/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 right-1/4 w-80 h-80 bg-emeraldaccent/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <!-- Status Pill -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-borderline text-emeraldaccent text-xs font-mono font-medium mb-6">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldaccent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldaccent"></span>
+            </span>
+            Open to entry-level Cybersecurity, GRC &amp; IT roles
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-5">
+            Awa Afo
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-400 leading-relaxed mb-9 max-w-xl">
+            Building plain-language security tools &amp; rapid prototypes at the intersection of CIS, OSINT, and ethics.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#work" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyanaccent text-midnight text-sm font-semibold hover:bg-cyan-300 transition-colors">
+              View Work
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <button onclick="openNoteModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface border border-borderline text-white text-sm font-semibold hover:border-cyanaccent/60 hover:text-cyanaccent transition-colors">
+              Get in Touch
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Work / Projects Section -->
+    <section id="work" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent mb-2">// Work</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected Projects</h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          <button class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-cyanaccent text-midnight transition-colors" data-filter="all">All</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-surface border border-borderline text-slate-400 hover:text-white hover:border-slate-500 transition-colors" data-filter="security">Security</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-surface border border-borderline text-slate-400 hover:text-white hover:border-slate-500 transition-colors" data-filter="ai">AI / Prototypes</button>
+          <button class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-surface border border-borderline text-slate-400 hover:text-white hover:border-slate-500 transition-colors" data-filter="research">Research</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid sm:grid-cols-2 gap-5" id="projects-grid">
+
+        <!-- Card 1: Sentinel Stream -->
+        <article class="project-card bg-surface rounded-2xl border border-borderline p-6 flex flex-col justify-between cursor-pointer hover:border-cyanaccent/60 transition-all" data-category="security ai" onclick="openProjectModal('sentinel')">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanaccent/10 text-cyanaccent border border-cyanaccent/20">AI / Prototype</span>
+              <span class="font-mono text-[11px] text-slate-500">2026</span>
+            </div>
+            <h3 class="font-bold text-white text-lg leading-snug mb-2">Sentinel Stream / Neon Triage Lab</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              Lovable + Python SSH log triage prototype turning brute-force alerts into clear priorities in under 2 seconds.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-borderline/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">Python</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">Lovable</span>
+            </div>
+            <span class="font-mono text-xs text-cyanaccent">Details &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Pinstrip IT -->
+        <article class="project-card bg-surface rounded-2xl border border-borderline p-6 flex flex-col justify-between cursor-pointer hover:border-emeraldaccent/60 transition-all" data-category="security" onclick="openProjectModal('pinstrip')">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldaccent/10 text-emeraldaccent border border-emeraldaccent/20">Security</span>
+              <span class="font-mono text-[11px] text-slate-500">Winter 2026</span>
+            </div>
+            <h3 class="font-bold text-white text-lg leading-snug mb-2">Pinstrip IT OSINT Risk Assessment</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              External footprint review and vulnerability report with actionable, plain-language remediation steps.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-borderline/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">OSINT</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">Risk Report</span>
+            </div>
+            <span class="font-mono text-xs text-emeraldaccent">Details &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Clearscope -->
+        <article class="project-card bg-surface rounded-2xl border border-borderline p-6 flex flex-col justify-between cursor-pointer hover:border-emeraldaccent/60 transition-all" data-category="security" onclick="openProjectModal('clearscope')">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldaccent/10 text-emeraldaccent border border-emeraldaccent/20">Security</span>
+              <span class="font-mono text-[11px] text-slate-500">Winter 2026</span>
+            </div>
+            <h3 class="font-bold text-white text-lg leading-snug mb-2">Clearscope Security Awareness Outreach</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              Small-business outreach translating everyday cyber risks into practical, jargon-free training.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-borderline/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">Awareness</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">GRC</span>
+            </div>
+            <span class="font-mono text-xs text-emeraldaccent">Details &rarr;</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Research Papers -->
+        <article class="project-card bg-surface rounded-2xl border border-borderline p-6 flex flex-col justify-between cursor-pointer hover:border-cyanaccent/60 transition-all" data-category="research" onclick="openProjectModal('research')">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanaccent/10 text-cyanaccent border border-cyanaccent/20">Research</span>
+              <span class="font-mono text-[11px] text-slate-500">2025 – 2026</span>
+            </div>
+            <h3 class="font-bold text-white text-lg leading-snug mb-2">The Cost of Convenience &amp; The Cost of Intelligence</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-5">
+              PHI 330 paper &amp; senior thesis examining privacy tradeoffs, dark patterns, and ethical AI systems.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-borderline/80">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">PHI 330</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight text-slate-400 border border-borderline">Senior Thesis</span>
+            </div>
+            <span class="font-mono text-xs text-cyanaccent">Details &rarr;</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Building & Ideas Section -->
+    <section id="building" class="border-y border-borderline bg-surface/40 py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="mb-9">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-emeraldaccent mb-2">// Building &amp; Ideas</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">In the Lab</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Currently Building -->
+          <div class="rounded-2xl bg-surface border border-borderline p-6 hover:border-cyanaccent/50 transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyanaccent"></span>
+              <h3 class="font-bold text-white text-base">Currently Building</h3>
+            </div>
+            <p class="text-xs font-mono text-slate-500 mb-4">Rapid prototypes built with Lovable</p>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="p-3 rounded-xl bg-midnight border border-borderline">
+                <span class="font-semibold text-white block mb-0.5">Community Connection Platform</span>
+                <span class="text-xs text-slate-400">Helping neighbors and local groups discover and connect easily.</span>
+              </li>
+              <li class="p-3 rounded-xl bg-midnight border border-borderline">
+                <span class="font-semibold text-white block mb-0.5">Sentiment Analysis Tool</span>
+                <span class="text-xs text-slate-400">Turning raw text into fast, readable sentiment insights.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Next Up / Concepts -->
+          <div class="rounded-2xl bg-surface border border-borderline p-6 hover:border-emeraldaccent/50 transition-colors">
+            <div class="flex items-center gap-2.5 mb-4">
+              <span class="w-2.5 h-2.5 rounded-full bg-emeraldaccent"></span>
+              <h3 class="font-bold text-white text-base">Next Up / Concepts</h3>
+            </div>
+            <p class="text-xs font-mono text-slate-500 mb-4">Upcoming tools on the roadmap</p>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="p-3 rounded-xl bg-midnight border border-borderline">
+                <span class="font-semibold text-white block mb-0.5">Automated Job-Application Helper</span>
+                <span class="text-xs text-slate-400">Streamlining application tracking and tailored drafts cleanly.</span>
+              </li>
+              <li class="p-3 rounded-xl bg-midnight border border-borderline">
+                <span class="font-semibold text-white block mb-0.5">Personalized Fitness-Coaching Tool</span>
+                <span class="text-xs text-slate-400">Simple, adaptive workout planning without bloated interfaces.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Tabbed Resume Section -->
+    <section id="resume" class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-9">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyanaccent mb-2">// Resume</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experience &amp; Background</h2>
+        </div>
+
+        <!-- Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-surface border border-borderline self-start sm:self-auto" role="tablist">
+          <button class="resume-tab active px-4 py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyanaccent text-midnight transition-all" data-tab="experience">Experience</button>
+          <button class="resume-tab px-4 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition-all" data-tab="education">Education &amp; Training</button>
+          <button class="resume-tab px-4 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-400 hover:text-white transition-all" data-tab="skills">Skills</button>
+        </div>
+      </div>
+
+      <!-- Tab: Experience -->
+      <div id="tab-experience" class="tab-panel bg-surface rounded-2xl border border-borderline p-6 sm:p-8">
+        <ul class="space-y-6">
+          <li class="flex flex-col sm:flex-row sm:items-start justify-between gap-1 pb-5 border-b border-borderline/70">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Cybersecurity Analyst Intern</h3>
+              <p class="text-xs font-mono text-emeraldaccent mt-0.5">CUNY Lehman College</p>
+              <p class="text-sm text-slate-400 mt-1.5">OSINT risk assessment for Pinstrip IT; security awareness outreach for Clearscope.</p>
+            </div>
+            <span class="font-mono text-xs text-slate-500 shrink-0">Winter 2026</span>
+          </li>
+
+          <li class="flex flex-col sm:flex-row sm:items-start justify-between gap-1 pb-5 border-b border-borderline/70">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">AI Evaluator</h3>
+              <p class="text-xs font-mono text-cyanaccent mt-0.5">Handshake AI</p>
+              <p class="text-sm text-slate-400 mt-1.5">Structured model evaluation, prompt testing, and quality review.</p>
+            </div>
+            <span class="font-mono text-xs text-slate-500 shrink-0">2026</span>
+          </li>
+
+          <li class="flex flex-col sm:flex-row sm:items-start justify-between gap-1 pb-5 border-b border-borderline/70">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Customer Service Associate (SYEP)</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">Walgreens</p>
+              <p class="text-sm text-slate-400 mt-1.5">Front-line customer support and high-volume store operations.</p>
+            </div>
+            <span class="font-mono text-xs text-slate-500 shrink-0">Summer 2026</span>
+          </li>
+
+          <li class="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Sports Management Speaker Series</h3>
+              <p class="text-xs font-mono text-slate-400 mt-0.5">New York Yankees (NYY)</p>
+              <p class="text-sm text-slate-400 mt-1.5">Selected participant in leadership and industry strategy sessions.</p>
+            </div>
+            <span class="font-mono text-xs text-slate-500 shrink-0">Summer 2026</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tab: Education & Training -->
+      <div id="tab-education" class="tab-panel hidden bg-surface rounded-2xl border border-borderline p-6 sm:p-8">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="p-5 rounded-xl bg-midnight border border-borderline sm:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="font-bold text-white text-base">B.S. in Computer Information Systems</h3>
+              <span class="font-mono text-xs text-cyanaccent">May 2026</span>
+            </div>
+            <p class="text-sm text-slate-300 mt-1">Lehman College (CUNY) · Minors in Psychology &amp; Philosophy</p>
+            <p class="text-xs font-mono text-emeraldaccent mt-2">3.5 Major GPA</p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-midnight border border-borderline">
+            <span class="font-mono text-[11px] text-emeraldaccent">400-hr Training</span>
+            <h3 class="font-bold text-white text-sm mt-1">The Knowledge House</h3>
+            <p class="text-xs text-slate-400 mt-1">Cybersecurity &amp; AWS cloud operations training.</p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-midnight border border-borderline">
+            <span class="font-mono text-[11px] text-cyanaccent">Fellowship</span>
+            <h3 class="font-bold text-white text-sm mt-1">Merit America</h3>
+            <p class="text-xs text-slate-400 mt-1">AI Essentials Fellowship.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Skills -->
+      <div id="tab-skills" class="tab-panel hidden bg-surface rounded-2xl border border-borderline p-6 sm:p-8 space-y-6">
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-emeraldaccent mb-3">Security &amp; Risk</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">OSINT</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Risk Assessment</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Log Triage</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Security Awareness</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">AWS Fundamentals</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-cyanaccent mb-3">Code &amp; Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">SQL</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Git / GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Lovable</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Google AI Studio</span>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Core Strengths</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Plain-Language Writing</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">AI Evaluation</span>
+            <span class="px-3 py-1.5 rounded-lg bg-midnight border border-borderline text-xs font-mono text-slate-200">Ethics &amp; Privacy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Minimal Contact Footer -->
+  <footer id="contact" class="border-t border-borderline bg-surface/50 py-14">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-borderline">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Let's connect.</h2>
+          <p class="text-sm text-slate-400 mt-1">Open to Cybersecurity, GRC, IT roles &amp; collaborations.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openNoteModal()" class="px-5 py-2.5 rounded-xl bg-cyanaccent text-midnight text-sm font-semibold hover:bg-cyan-300 transition-colors">
+            Send a Note
+          </button>
+          <a href="https://github.com/awaafo" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-midnight border border-borderline text-slate-300 hover:text-white hover:border-slate-500 text-sm font-mono transition-colors">
+            GitHub
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-midnight border border-borderline text-slate-300 hover:text-white hover:border-slate-500 text-sm font-mono transition-colors">
+            LinkedIn
+          </a>
+          <a href="mailto:hello@awaafo.com" class="px-4 py-2.5 rounded-xl bg-midnight border border-borderline text-slate-300 hover:text-white hover:border-slate-500 text-sm font-mono transition-colors">
+            Email
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-slate-500">
+        <span>&copy; 2026 Awa Afo</span>
+        <span>awaafo.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'project-modal')">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-6 sm:p-7 border border-borderline shadow-2xl relative">
+      <button onclick="closeModal('project-modal')" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-midnight transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      <span id="modal-badge" class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-cyanaccent/10 text-cyanaccent border border-cyanaccent/20"></span>
+      <h3 id="modal-title" class="text-xl font-bold text-white mt-3 mb-2.5"></h3>
+      <p id="modal-desc" class="text-sm text-slate-400 leading-relaxed mb-5"></p>
+      <div id="modal-tags" class="flex flex-wrap gap-1.5 mb-5"></div>
+      <div id="modal-links" class="flex flex-wrap gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Send a Note Modal -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event, 'note-modal')">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-6 sm:p-7 border border-borderline shadow-2xl relative">
+      <button onclick="closeModal('note-modal')" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-midnight transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      <h3 class="text-xl font-bold text-white mb-1">Send a Note</h3>
+      <p class="text-xs text-slate-400 mb-4">Opens a pre-filled email draft in your mail app.</p>
+      <form id="note-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Name</label>
+          <input type="text" id="note-name" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-midnight border border-borderline text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyanaccent" />
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1">Message</label>
+          <textarea id="note-body" rows="3" required placeholder="Hi Awa, I saw your work on awaafo.com..." class="w-full px-3.5 py-2.5 rounded-lg bg-midnight border border-borderline text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyanaccent"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-cyanaccent text-midnight text-sm font-semibold hover:bg-cyan-300 transition-colors">
+          Open Email Draft
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Category filter pills
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const filter = pill.dataset.filter;
+        filterPills.forEach(p => {
+          p.classList.remove('active', 'bg-cyanaccent', 'text-midnight');
+          p.classList.add('bg-surface', 'border', 'border-borderline', 'text-slate-400');
+        });
+        pill.classList.add('active', 'bg-cyanaccent', 'text-midnight');
+        pill.classList.remove('bg-surface', 'border', 'border-borderline', 'text-slate-400');
+
+        projectCards.forEach(card => {
+          const cats = card.dataset.category || '';
+          card.classList.toggle('hidden-card', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // Resume tab switcher
+    const resumeTabs = document.querySelectorAll('.resume-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    resumeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        resumeTabs.forEach(t => {
+          t.classList.remove('active', 'bg-cyanaccent', 'text-midnight');
+          t.classList.add('text-slate-400');
+        });
+        tab.classList.add('active', 'bg-cyanaccent', 'text-midnight');
+        tab.classList.remove('text-slate-400');
+
+        tabPanels.forEach(panel => panel.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+      });
+    });
+
+    // Project modal content
+    const projectData = {
+      sentinel: {
+        badge: 'AI / Prototype · 2026',
+        title: 'Sentinel Stream / Neon Triage Lab',
+        desc: 'Rapidly built with Lovable and Python to turn raw SSH brute-force logs into prioritized, plain-language triage steps—cutting review time from 5 minutes to under 2 seconds.',
+        tags: ['Python', 'Lovable', 'SSH Logs', 'Alert Triage'],
+        links: [
+          { label: 'GitHub', url: 'https://github.com/awaafo', primary: true },
+          { label: 'Prototype', url: 'https://neon-triage-lab.lovable.app', primary: false }
+        ]
+      },
+      pinstrip: {
+        badge: 'Security · Winter 2026',
+        title: 'Pinstrip IT OSINT Risk Assessment',
+        desc: 'Conducted external OSINT footprint analysis during my CUNY Lehman College internship and delivered a structured remediation report directly to ownership.',
+        tags: ['OSINT', 'Risk Assessment', 'Remediation'],
+        links: []
+      },
+      clearscope: {
+        badge: 'Security · Winter 2026',
+        title: 'Clearscope Security Awareness Outreach',
+        desc: 'Led small-business outreach explaining everyday cyber risks, phishing patterns, and basic hygiene in plain language for non-technical teams.',
+        tags: ['Security Awareness', 'GRC', 'Outreach'],
+        links: []
+      },
+      research: {
+        badge: 'Research · 2025 – 2026',
+        title: 'The Cost of Convenience & The Cost of Intelligence',
+        desc: 'Academic work from PHI 330 ("The Cost of Convenience") and my senior thesis ("The Cost of Intelligence") exploring privacy tradeoffs, dark patterns, and ethical AI.',
+        tags: ['PHI 330', 'Senior Thesis', 'Privacy Ethics'],
+        links: []
+      }
+    };
+
+    function openProjectModal(key) {
+      const data = projectData[key];
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-desc').textContent = data.desc;
+
+      document.getElementById('modal-tags').innerHTML = data.tags.map(t =>
+        `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-midnight border border-borderline text-slate-300">${t}</span>`
+      ).join('');
+
+      document.getElementById('modal-links').innerHTML = data.links.map(l =>
+        `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-mono font-semibold transition-colors ${l.primary ? 'bg-cyanaccent text-midnight hover:bg-cyan-300' : 'bg-midnight text-emeraldaccent border border-emeraldaccent/30 hover:border-emeraldaccent'}">${l.label}</a>`
+      ).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openNoteModal() {
+      const modal = document.getElementById('note-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('project-modal');
+        closeModal('note-modal');
+      }
+    });
+
+    document.getElementById('note-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('note-name').value.trim());
+      const body = encodeURIComponent(document.getElementById('note-body').value.trim());
+      window.location.href = `mailto:hello@awaafo.com?subject=Note from ${name} via awaafo.com&body=${body}`;
+      closeModal('note-modal');
+    });
+  </script>
+</body>
+</html>
